@@ -193,8 +193,9 @@ function taktGeber() {
   requestAnimationFrame(rahmen);
 }
 
-/* Dienst-Arbeiter für Offline-Betrieb (nur über http/https) */
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+/* Dienst-Arbeiter für Offline-Betrieb (nur im Browser, nicht in der App:
+   dort liefert die Hülle die Dateien selbst aus) */
+if ('serviceWorker' in navigator && !window.MKAPP && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });

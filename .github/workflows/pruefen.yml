@@ -1,0 +1,49 @@
+name: Prüfen
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: JavaScript auf Syntaxfehler prüfen
+        run: |
+          set -e
+          for f in web/js/*.js web/sw.js; do
+            case "$f" in */vendor/*) continue;; esac
+            cp "$f" "/tmp/$(basename "$f").mjs"
+            node --check "/tmp/$(basename "$f").mjs"
+          done
+          node -e "JSON.parse(require('fs').readFileSync('web/version.json'));JSON.parse(require('fs').readFileSync('web/manifest.webmanifest'));console.log('JSON in Ordnung')"
+
+      - name: Keine Emojis in der Oberfläche
+        run: |
+          if grep -Pn '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]' web/index.html web/css/spiel.css web/js/*.js --exclude-dir=vendor; then
+            echo "::error::Emojis gefunden – bitte Strich-Icons verwenden."
+            exit 1
+          fi
+          echo "Keine Emojis gefunden"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+
+      - name: Android-App bauen (Testfassung)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug

@@ -1,0 +1,165 @@
+name: Veröffentlichen (Pages + APK)
+
+# Baut bei jedem Stand auf main:
+#  1. die Android-APK (signiert, wenn Schlüssel als Secrets hinterlegt sind)
+#  2. ein GitHub-Release mit der APK
+#  3. die GitHub-Pages-Seite mit dem Spiel, web.zip und update.json
+#     -> update.json ist die Datei, aus der sich die App selbst aktualisiert.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: veroeffentlichen
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: APK bauen
+    runs-on: ubuntu-latest
+    outputs:
+      versionName: ${{ steps.version.outputs.versionName }}
+      versionCode: ${{ steps.version.outputs.versionCode }}
+      inhaltVersion: ${{ steps.version.outputs.inhaltVersion }}
+      marke: ${{ steps.version.outputs.marke }}
+      apkName: ${{ steps.version.outputs.apkName }}
+      apkSha: ${{ steps.bauen.outputs.apkSha }}
+      signiert: ${{ steps.schluessel.outputs.signiert }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version aus web/version.json lesen
+        id: version
+        run: |
+          set -e
+          VN=$(jq -r '.spielVersion' web/version.json)
+          VC=$(jq -r '.versionCode' web/version.json)
+          IV=$(jq -r '.inhaltVersion' web/version.json)
+          echo "versionName=$VN" >> "$GITHUB_OUTPUT"
+          echo "versionCode=$VC" >> "$GITHUB_OUTPUT"
+          echo "inhaltVersion=$IV" >> "$GITHUB_OUTPUT"
+          echo "marke=v$VN-$VC" >> "$GITHUB_OUTPUT"
+          echo "apkName=idle-feuerwache-$VN.apk" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Signaturschlüssel vorbereiten
+        id: schluessel
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/freigabe.jks"
+            echo "signiert=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Kein ANDROID_KEYSTORE_BASE64 hinterlegt – die APK wird mit dem Testschlüssel signiert. Autoupdate über eine bestehende Installation funktioniert dann nicht."
+            echo "signiert=nein" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: APK bauen
+        id: bauen
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PFAD: ${{ steps.schluessel.outputs.signiert == 'ja' && format('{0}/freigabe.jks', runner.temp) || '' }}
+          ANDROID_KEYSTORE_PASSWORT: ${{ secrets.ANDROID_KEYSTORE_PASSWORT }}
+          ANDROID_SCHLUESSEL_NAME: ${{ secrets.ANDROID_SCHLUESSEL_NAME }}
+          ANDROID_SCHLUESSEL_PASSWORT: ${{ secrets.ANDROID_SCHLUESSEL_PASSWORT }}
+        run: |
+          set -e
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/${{ steps.version.outputs.apkName }}"
+          SHA=$(sha256sum "$RUNNER_TEMP/${{ steps.version.outputs.apkName }}" | cut -d' ' -f1)
+          echo "apkSha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "APK: ${{ steps.version.outputs.apkName }} ($SHA)"
+
+      - name: Release anlegen oder aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          MARKE="${{ steps.version.outputs.marke }}"
+          DATEI="$RUNNER_TEMP/${{ steps.version.outputs.apkName }}"
+          TEXT=$(jq -r '.hinweis // ""' web/version.json)
+          if [ "${{ steps.schluessel.outputs.signiert }}" != "ja" ]; then
+            TEXT="$TEXT -- Hinweis: Diese APK ist mit dem Testschluessel signiert."
+          fi
+          if gh release view "$MARKE" >/dev/null 2>&1; then
+            gh release upload "$MARKE" "$DATEI" --clobber
+          else
+            gh release create "$MARKE" "$DATEI" \
+              --title "Idle Feuerwache Maisburg ${{ steps.version.outputs.versionName }}" \
+              --notes "$TEXT"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: ${{ runner.temp }}/${{ steps.version.outputs.apkName }}
+          if-no-files-found: error
+
+  pages:
+    name: Pages veröffentlichen
+    needs: apk
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Seite zusammenstellen
+        env:
+          VN: ${{ needs.apk.outputs.versionName }}
+          VC: ${{ needs.apk.outputs.versionCode }}
+          IV: ${{ needs.apk.outputs.inhaltVersion }}
+          MARKE: ${{ needs.apk.outputs.marke }}
+          APKNAME: ${{ needs.apk.outputs.apkName }}
+          APKSHA: ${{ needs.apk.outputs.apkSha }}
+        run: |
+          set -e
+          mkdir -p _site
+          cp -r web/* _site/
+          # Zwischenspeicher des Dienst-Arbeiters je Veröffentlichung erneuern
+          sed -i "s/const LAGER = 'ifb-1'/const LAGER = 'ifb-${GITHUB_SHA::8}'/" _site/sw.js
+          # Spieldateien als web.zip für das Inhalts-Update der App
+          (cd web && zip -q -r "$GITHUB_WORKSPACE/_site/web.zip" . -x '*.DS_Store')
+          ZIPSHA=$(sha256sum _site/web.zip | cut -d' ' -f1)
+          BASIS="https://github.com/${GITHUB_REPOSITORY}/releases/download/${MARKE}"
+          SEITE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          jq -n \
+            --arg vn "$VN" --argjson vc "$VC" --argjson iv "$IV" \
+            --arg apk "$BASIS/$APKNAME" --arg apksha "$APKSHA" \
+            --arg inhalt "$SEITE/web.zip" --arg inhaltsha "$ZIPSHA" \
+            --arg hinweis "$(jq -r '.hinweis // ""' web/version.json)" \
+            --arg stand "$(date -u +%Y-%m-%d)" \
+            '{spielVersion:$vn, versionName:$vn, versionCode:$vc, inhaltVersion:$iv,
+              apk:$apk, apkSha256:$apksha, inhalt:$inhalt, inhaltSha256:$inhaltsha,
+              hinweis:$hinweis, stand:$stand}' > _site/update.json
+          cp _site/update.json _site/version.json.neu
+          jq -n --arg vn "$VN" --argjson iv "$IV" --argjson vc "$VC" \
+            --arg stand "$(date -u +%Y-%m-%d)" --arg hinweis "$(jq -r '.hinweis // ""' web/version.json)" \
+            '{spielVersion:$vn, inhaltVersion:$iv, versionCode:$vc, stand:$stand, hinweis:$hinweis}' > _site/version.json
+          rm -f _site/version.json.neu
+          touch _site/.nojekyll
+          cat _site/update.json
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4
