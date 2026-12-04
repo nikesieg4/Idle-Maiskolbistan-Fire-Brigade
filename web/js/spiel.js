@@ -285,7 +285,15 @@ function einsatzStufeGrenze() {
 export function neuerEinsatz() {
   if (zustand.einsaetze.length >= MAX_OFFENE_EINSAETZE) return null;
   const grenze = einsatzStufeGrenze();
-  const moeglich = EINSAETZE.filter((e) => e.stufe <= grenze);
+  let moeglich = EINSAETZE.filter((e) => e.stufe <= grenze);
+  // Meistens einen Notruf schicken, den die Wache auch fahren kann
+  const koennen = new Set();
+  for (const id of Object.keys(zustand.fahrzeuge)) {
+    const d = fahrzeugDaten(id);
+    if (d) d.klasse.forEach((k) => koennen.add(k));
+  }
+  const machbar = moeglich.filter((e) => koennen.has(e.klasse));
+  if (machbar.length && Math.random() < 0.8) moeglich = machbar;
   const art = moeglich[Math.floor(Math.random() * moeglich.length)];
   const e = {
     uid: 'e' + (einsatzZaehler++) + '-' + Math.floor(Math.random() * 1e6),

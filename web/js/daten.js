@@ -431,7 +431,7 @@ export const STADTTEILE = [
 ];
 
 export const EINSAETZE = [
-  { id: 'katze', name: 'Katze auf dem Dach', klasse: 'hoehe', stufe: 1, dauer: 20, ertrag: 1.0, ep: 1, text: 'Eine Katze sitzt im 4. Stock auf dem Dachfirst.' },
+  { id: 'katze', name: 'Katze auf dem Dach', klasse: 'hilfe', stufe: 1, dauer: 20, ertrag: 1.0, ep: 1, text: 'Eine Katze sitzt im 4. Stock auf dem Dachfirst.' },
   { id: 'rauchmelder', name: 'Rauchmelder piept', klasse: 'brand', stufe: 1, dauer: 22, ertrag: 1.1, ep: 1, text: 'Angebranntes Essen in einer Wohnung in Alt-Maisburg.' },
   { id: 'hilflose', name: 'Hilflose Person', klasse: 'rettung', stufe: 1, dauer: 24, ertrag: 1.2, ep: 1, text: 'Türöffnung mit dem Rettungsdienst.' },
   { id: 'verkehrsunfall', name: 'Verkehrsunfall', klasse: 'hilfe', stufe: 2, dauer: 34, ertrag: 1.8, ep: 2, text: 'Zwei Autos auf der Kolbenallee, eine Person eingeklemmt.' },

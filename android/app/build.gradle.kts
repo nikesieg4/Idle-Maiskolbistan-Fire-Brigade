@@ -77,6 +77,7 @@ dependencies {
 val spielKopieren by tasks.registering(Copy::class) {
     from(rootProject.file("../web")) {
         exclude("**/.DS_Store")
+        exclude("vorschau_breit.jpg")   // nur für die Spiele-Seite, nicht in die App
     }
     into(layout.projectDirectory.dir("src/main/assets/web"))
 }
