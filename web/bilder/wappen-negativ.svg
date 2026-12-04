@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" width="64" height="80" role="img" aria-label="Wappen der Republik Maiskolbistan (für dunkle Flächen)">
+  <path d="M20 16 L24 5 L28 11 L32 2 L36 11 L40 5 L44 16 Z" fill="#E8C766"/>
+  <path d="M4 18 H60 V42 C60 60 46 70 32 77 C18 70 4 60 4 42 Z" fill="#5A0C14" stroke="#E8C766" stroke-width="2.5"/>
+  <path d="M32 66 C23 60 19 48 21 34 C25 47 28 54 32 60 Z" fill="#C9A227"/>
+  <path d="M32 66 C41 60 45 48 43 34 C39 47 36 54 32 60 Z" fill="#C9A227"/>
+  <ellipse cx="32" cy="42" rx="7" ry="16" fill="#E8C766"/>
+</svg>

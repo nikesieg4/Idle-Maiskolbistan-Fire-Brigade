@@ -1,0 +1,19 @@
+{
+  "name": "Idle Feuerwache Maisburg",
+  "short_name": "Feuerwache",
+  "description": "Baue die Feuerwache der Republik Maiskolbistan in 3D auf – mit Fahrzeugen nach Berliner Vorbild. Ein Spiel von Maiskolbisoft.",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0B0B0F",
+  "theme_color": "#0B0B0F",
+  "categories": ["games"],
+  "icons": [
+    { "src": "./bilder/symbol-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./bilder/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./bilder/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./bilder/wappen.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

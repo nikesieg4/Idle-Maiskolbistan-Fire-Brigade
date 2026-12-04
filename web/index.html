@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Idle Feuerwache Maisburg – Maiskolbisoft</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0B0B0F">
+<meta name="description" content="Idle Feuerwache Maisburg: Baue die Feuerwache der Republik Maiskolbistan in 3D auf – mit Berliner Fahrzeugen, Einsätzen und Ausbaustufen. Ein Spiel von Maiskolbisoft.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./bilder/wappen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/spiel.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="i-korn" viewBox="0 0 24 24"><path d="M12 2.5c3.2 0 5.3 3.3 5.3 8.3S14.6 20 12 20s-5.3-4.2-5.3-9.2S8.8 2.5 12 2.5z"/><path d="M12 3.5v15.8M8.2 7.5h7.6M7.4 11h9.2M7.8 14.5h8.4"/><path d="M6.7 13.6c-2 .6-3.4 2.3-3.7 4.6 2.3.3 4-.6 5-2.3"/></symbol>
+<symbol id="i-taler" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5c.6 2.4 1.5 3.3 3.9 3.9-2.4.6-3.3 1.5-3.9 3.9-.6-2.4-1.5-3.3-3.9-3.9 2.4-.6 3.3-1.5 3.9-3.9z"/></symbol>
+<symbol id="i-orden" viewBox="0 0 24 24"><circle cx="12" cy="15.2" r="5"/><path d="M9 10.6 6.5 3.5M15 10.6l2.5-7.1M8.6 3.5h6.8"/><path d="m12 12.8 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.1 3.4-6.4 7.5-6.4s7.5 2.3 7.5 6.4"/></symbol>
+<symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-abholen" viewBox="0 0 24 24"><path d="M12 3v9m0 0 3.5-3.5M12 12 8.5 8.5"/><path d="M4 15c0 3.3 3.6 5 8 5s8-1.7 8-5"/></symbol>
+<symbol id="i-sirene" viewBox="0 0 24 24"><path d="M7 15a5 5 0 0 1 10 0z"/><path d="M4 18.5h16"/><path d="M12 4v2.5M5.5 6.5 7 8M18.5 6.5 17 8"/></symbol>
+<symbol id="i-hoch" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+<symbol id="i-runter" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+<symbol id="i-wache" viewBox="0 0 24 24"><path d="M4 20V8.5L12 3l8 5.5V20z"/><path d="M9 20v-6h6v6"/><path d="M10 8.5h4"/></symbol>
+<symbol id="i-lkw" viewBox="0 0 24 24"><path d="M2 16V8h11v8"/><path d="M13 10h4l4 3.5V16"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/><path d="M9 17.5h6M2 16h2M21 16h1"/></symbol>
+<symbol id="i-helm" viewBox="0 0 24 24"><path d="M4 15v-1.5C4 8.8 7.6 5 12 5s8 3.8 8 8.5V15"/><path d="M2.5 15h19v2.5h-19z"/><path d="M12 5v6"/></symbol>
+<symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12 3c3 4 6 5.5 6 9.5A6 6 0 0 1 6 12.5C6 9.6 7.5 8 9 6c.4 2 1.3 3 2.4 3.6C12.4 8.4 12.6 5.6 12 3z"/></symbol>
+<symbol id="i-telefon" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5V19c0 .9-.8 1.6-1.7 1.5C9.9 19.8 4.2 14.1 3.5 5.7 3.4 4.8 4.1 4 5 4z"/></symbol>
+<symbol id="i-schloss" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+<symbol id="i-haken" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 6.5"/></symbol>
+<symbol id="i-stern" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.9l6-.8z"/></symbol>
+<symbol id="i-bett" viewBox="0 0 24 24"><path d="M3 18v-9M3 13h18v5M21 18v-5a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="2"/></symbol>
+<symbol id="i-topf" viewBox="0 0 24 24"><path d="M4 10h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M4 12.5H2M20 12.5h2"/><path d="M9 7c0-1.5 3-1.5 3-3M14 7c0-1.5 2-1.5 2-3"/></symbol>
+<symbol id="i-hantel" viewBox="0 0 24 24"><path d="M7 9v6M5 10.5v3M17 9v6M19 10.5v3M7 12h10"/></symbol>
+<symbol id="i-werkzeug" viewBox="0 0 24 24"><path d="M15.5 3.5a5 5 0 0 0-5.8 6.9L3.8 16.3a2 2 0 0 0 2.8 2.8l5.9-5.9a5 5 0 0 0 6.9-5.8L17 10l-3-3z"/></symbol>
+<symbol id="i-leiter" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M8 7.5h8M8 12h8M8 16.5h8"/></symbol>
+<symbol id="i-mappe" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-flagge" viewBox="0 0 24 24"><path d="M6 21V3"/><path d="M6 4.5h12l-2.5 4 2.5 4H6"/></symbol>
+<symbol id="i-jacke" viewBox="0 0 24 24"><path d="M9 3 4 6v5h3v10h10V11h3V6l-5-3"/><path d="M9 3c0 2 1.3 3 3 3s3-1 3-3"/><path d="M12 6v15"/></symbol>
+<symbol id="i-schule" viewBox="0 0 24 24"><path d="M12 4 2.5 8.5 12 13l9.5-4.5z"/><path d="M6.5 11v5c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5"/></symbol>
+<symbol id="i-ton" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6"/></symbol>
+<symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></symbol>
+<symbol id="i-muell" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9L17.5 7"/></symbol>
+<symbol id="i-kreuz" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-funk" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="m8 9 4-5 4 5"/><circle cx="12" cy="14.5" r="2.5"/></symbol>
+<symbol id="i-punkt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/></symbol>
+</defs>
+</svg>
+<canvas id="welt" aria-label="3D-Ansicht der Feuerwache" role="img"></canvas>
+
+<!-- Ladebildschirm -->
+<div id="laden" class="laden">
+  <img src="./bilder/wappen.svg" width="64" height="80" alt="">
+  <p class="laden-marke">Maiskolbisoft</p>
+  <h1 class="laden-titel">Idle Feuerwache<br>Maisburg</h1>
+  <div class="laden-balken"><i></i></div>
+  <p class="laden-text" id="laden-text">Wache wird gebaut …</p>
+</div>
+
+<div id="hud" class="hud" hidden>
+  <!-- Kopfleiste -->
+  <header class="kopf">
+    <div class="konten">
+      <div class="konto konto-k" id="anzeige-koerner-box">
+        <svg class="sym sym-korn" aria-hidden="true"><use href="#i-korn"/></svg>
+        <b id="anzeige-koerner">0 K</b>
+        <small id="anzeige-pro-sekunde">0 K/s</small>
+      </div>
+      <div class="konto" id="anzeige-taler-box">
+        <svg class="sym sym-taler" aria-hidden="true"><use href="#i-taler"/></svg>
+        <b id="anzeige-taler">0</b>
+      </div>
+      <div class="konto" id="anzeige-ansehen-box">
+        <svg class="sym sym-orden" aria-hidden="true"><use href="#i-orden"/></svg>
+        <b id="anzeige-ansehen">0</b>
+      </div>
+    </div>
+    <div class="kopf-knoepfe">
+      <button class="rund" id="knopf-konto" title="Maiskolbisoft-Konto" aria-label="Maiskolbisoft-Konto"><svg class="sym" aria-hidden="true"><use href="#i-person"/></svg></button>
+      <button class="rund" id="knopf-menue" title="Menü" aria-label="Menü"><svg class="sym" aria-hidden="true"><use href="#i-menue"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Laufendes Einsatzband -->
+  <div class="band" id="band" hidden>
+    <span class="band-licht" aria-hidden="true"></span>
+    <span id="band-text">Keine Einsätze</span>
+  </div>
+
+  <!-- Körner-Blasen über den Etagen -->
+  <div class="blasen" id="blasen" aria-live="off"></div>
+
+  <!-- Seitliche Werkzeuge -->
+  <div class="werkzeuge">
+    <button class="werkzeug" id="knopf-alles" title="Alles abholen">
+      <svg class="sym" aria-hidden="true"><use href="#i-abholen"/></svg><small>Abholen</small>
+    </button>
+    <button class="werkzeug" id="knopf-boost" title="Sirene: doppelter Ertrag">
+      <svg class="sym" aria-hidden="true"><use href="#i-sirene"/></svg><small id="boost-text">Sirene</small>
+    </button>
+    <button class="werkzeug" id="knopf-hoch" title="Etage nach oben" aria-label="Etage nach oben"><svg class="sym" aria-hidden="true"><use href="#i-hoch"/></svg></button>
+    <button class="werkzeug" id="knopf-runter" title="Etage nach unten" aria-label="Etage nach unten"><svg class="sym" aria-hidden="true"><use href="#i-runter"/></svg></button>
+  </div>
+
+  <!-- Etagenkarte (Fokus-Etage) -->
+  <section class="etagenkarte" id="etagenkarte" hidden>
+    <div class="ek-kopf">
+      <div>
+        <span class="eyebrow" id="ek-eyebrow">Etage 1</span>
+        <h2 id="ek-name">Fahrzeughalle Nord</h2>
+      </div>
+      <div class="ek-stufe"><small>Stufe</small><b id="ek-stufe">1</b></div>
+    </div>
+    <p class="ek-text" id="ek-text"></p>
+    <div class="ek-balken"><i id="ek-fortschritt"></i><span id="ek-balken-text"></span></div>
+    <div class="ek-zahlen">
+      <div><small>Ertrag</small><b id="ek-ertrag">0 K</b></div>
+      <div><small>Takt</small><b id="ek-takt">0 s</b></div>
+      <div><small>Je Sekunde</small><b id="ek-prosek">0 K</b></div>
+    </div>
+    <div class="ek-knoepfe">
+      <button class="knopf knopf-gold" id="ek-ausbauen">
+        <span>Ausbauen <i id="ek-menge">×1</i></span><small id="ek-kosten">0 K</small>
+      </button>
+      <button class="knopf knopf-linie" id="ek-manager">
+        <span id="ek-manager-name">Manager</span><small id="ek-manager-kosten">0 K</small>
+      </button>
+    </div>
+    <div class="mengen" role="group" aria-label="Ausbaumenge">
+      <button data-menge="1" class="aktiv">×1</button>
+      <button data-menge="10">×10</button>
+      <button data-menge="100">×100</button>
+      <button data-menge="max">Max</button>
+    </div>
+  </section>
+
+  <!-- Reiter -->
+  <nav class="reiter" id="reiter">
+    <button data-blatt="wache"><svg class="sym" aria-hidden="true"><use href="#i-wache"/></svg><small>Wache</small></button>
+    <button data-blatt="fahrzeuge"><svg class="sym" aria-hidden="true"><use href="#i-lkw"/></svg><small>Fahrzeuge</small></button>
+    <button data-blatt="personal"><svg class="sym" aria-hidden="true"><use href="#i-helm"/></svg><small>Personal</small></button>
+    <button data-blatt="einsaetze"><svg class="sym" aria-hidden="true"><use href="#i-flamme"/></svg><small>Einsätze</small><i class="punkt" id="einsatz-punkt" hidden></i></button>
+    <button data-blatt="orden"><svg class="sym" aria-hidden="true"><use href="#i-orden"/></svg><small>Orden</small></button>
+  </nav>
+</div>
+
+<!-- Blatt (Vollbild-Liste) -->
+<div class="blatt-huelle" id="blatt-huelle" hidden>
+  <div class="blatt" role="dialog" aria-modal="true" aria-labelledby="blatt-titel">
+    <header class="blatt-kopf">
+      <h2 id="blatt-titel">Wache</h2>
+      <button class="rund" id="blatt-zu" aria-label="Schließen"><svg class="sym" aria-hidden="true"><use href="#i-kreuz"/></svg></button>
+    </header>
+    <div class="blatt-inhalt" id="blatt-inhalt"></div>
+  </div>
+</div>
+
+<!-- Meldungen -->
+<div class="meldungen" id="meldungen" aria-live="polite"></div>
+
+<!-- Dialog -->
+<div class="dialog-huelle" id="dialog-huelle" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
+    <h2 id="dialog-titel">Titel</h2>
+    <div id="dialog-text"></div>
+    <div class="dialog-knoepfe" id="dialog-knoepfe"></div>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
