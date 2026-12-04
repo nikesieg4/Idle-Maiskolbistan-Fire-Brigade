@@ -4,6 +4,7 @@ import * as S from './spiel.js';
 import * as Szene from './szene.js';
 import * as UI from './ui.js';
 import { laden, speichern, taktSpeichern, wiederEinstieg, offlineText, kontoAnbinden } from './speichern.js';
+import { klangAnbinden } from './klang.js';
 
 window.SPIEL_VERSION = '1.0.0';
 window.SZENE = Szene; window.LOGIK = S;   // für Entwicklung und Tests
@@ -33,6 +34,7 @@ async function start() {
   schritt('Fahrzeuge werden eingewiesen …');
   await neuerRahmen();
   UI.starteUI();
+  klangAnbinden();
   eingabeAnbinden();
   kontoAnbinden(document.getElementById('knopf-konto'));
 

@@ -8,7 +8,7 @@ const DATEIEN = [
   './bilder/wappen.svg', './bilder/wappen-negativ.svg', './bilder/flagge.svg',
   './js/main.js', './js/spiel.js', './js/daten.js', './js/szene.js',
   './js/bauteile.js', './js/fahrzeuge3d.js', './js/ui.js', './js/speichern.js',
-  './js/update.js', './js/vendor/three.module.min.js',
+  './js/update.js', './js/klang.js', './js/vendor/three.module.min.js',
 ];
 
 self.addEventListener('install', (ev) => {
