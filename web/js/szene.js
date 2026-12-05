@@ -460,6 +460,7 @@ export function scrolle(delta) { setzeFokus(zielFokus + delta); }
 export function zoome(faktor) { zielAbstand = Math.max(13, Math.min(42, zielAbstand * faktor)); }
 
 let bildAnteil = 0.17;    // wie weit das Haus über die Etagenkarte rutscht (Anteil der Bildhöhe)
+let seitVersatz = 0;      // im Querformat nach rechts, damit links die Etagenkarte Platz hat
 function setzeKamera(anteil) {
   fokus += (zielFokus - fokus) * anteil;
   abstand += (zielAbstand - abstand) * anteil;
@@ -471,7 +472,7 @@ function setzeKamera(anteil) {
     Math.cos(gier) * abstand,
   );
   const sichtHoehe = 2 * abstand * Math.tan(camera.fov * Math.PI / 360);
-  camera.lookAt(0, y - sichtHoehe * bildAnteil, -0.5);
+  camera.lookAt(seitVersatz, y - sichtHoehe * bildAnteil, -0.5);
 }
 
 export function passeGroesseAn() {
@@ -486,12 +487,13 @@ export function passeGroesseAn() {
   const hoch = h > b;
   camera.fov = hoch ? 48 : 40;
   camera.updateProjectionMatrix();
-  bildAnteil = hoch ? 0.17 : 0.06;
+  bildAnteil = hoch ? 0.17 : 0.04;
+  seitVersatz = hoch ? 0 : -3.2;
   // Abstand so wählen, dass das Haus quer ganz ins Bild passt und
   // immer mehrere Etagen zu sehen sind
   const tanV = Math.tan(camera.fov * Math.PI / 360);
-  const quer = (BREITE + (hoch ? 8.4 : 6.0)) / (2 * tanV * camera.aspect);
-  const hoch_ = (ETAGE_H * (hoch ? 4.0 : 3.4)) / (2 * tanV);
+  const quer = (BREITE + (hoch ? 8.4 : 7.0)) / (2 * tanV * camera.aspect);
+  const hoch_ = (ETAGE_H * (hoch ? 4.0 : 5.2)) / (2 * tanV);
   zielAbstand = Math.max(14, Math.min(70, Math.max(quer, hoch_)));
 }
 

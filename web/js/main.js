@@ -4,6 +4,7 @@ import * as S from './spiel.js';
 import * as Szene from './szene.js';
 import * as UI from './ui.js';
 import { laden, speichern, taktSpeichern, wiederEinstieg, offlineText, kontoAnbinden } from './speichern.js';
+import { klangAnbinden } from './klang.js';
 
 window.SPIEL_VERSION = '1.0.0';
 window.SZENE = Szene; window.LOGIK = S;   // für Entwicklung und Tests
@@ -33,6 +34,7 @@ async function start() {
   schritt('Fahrzeuge werden eingewiesen …');
   await neuerRahmen();
   UI.starteUI();
+  klangAnbinden();
   eingabeAnbinden();
   kontoAnbinden(document.getElementById('knopf-konto'));
 
@@ -193,8 +195,9 @@ function taktGeber() {
   requestAnimationFrame(rahmen);
 }
 
-/* Dienst-Arbeiter für Offline-Betrieb (nur über http/https) */
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+/* Dienst-Arbeiter für Offline-Betrieb (nur im Browser, nicht in der App:
+   dort liefert die Hülle die Dateien selbst aus) */
+if ('serviceWorker' in navigator && !window.MKAPP && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });

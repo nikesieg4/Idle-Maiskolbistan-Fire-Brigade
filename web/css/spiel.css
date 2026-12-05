@@ -332,6 +332,7 @@ h1, h2, h3, .cinzel {
 .reiter {
   position: relative;
   z-index: 50;
+  margin-top: auto;
   display: grid; grid-template-columns: repeat(5, 1fr);
   gap: 2px;
   background: linear-gradient(180deg, var(--flaeche-2), #0D0E13);
@@ -487,11 +488,34 @@ h1, h2, h3, .cinzel {
 .dialog b { color: var(--creme); }
 .dialog-knoepfe { display: grid; gap: 8px; margin-top: 12px; }
 
-/* Querformat: Karte und Reiter schmaler, Platz fürs Haus */
-@media (orientation: landscape) and (max-height: 520px) {
-  .etagenkarte { max-width: 420px; border-radius: 18px 18px 0 0; }
+/* Querformat: Etagenkarte als Panel links, Haus bleibt frei */
+@media (orientation: landscape) {
+  .etagenkarte {
+    position: absolute;
+    left: calc(var(--links) + 10px);
+    bottom: calc(72px + var(--unten));
+    width: min(380px, 46vw);
+    max-height: 64vh; max-height: 64dvh;
+    overflow-y: auto;
+    border: 1px solid var(--linie-stark);
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin: 0;
+  }
+  .ek-kopf h2 { font-size: 18px; }
+  .reiter {
+    grid-template-columns: repeat(5, minmax(0, 92px));
+    justify-content: start;
+    padding-left: calc(var(--links) + 6px);
+  }
+  .blatt { max-width: 620px; border-radius: 18px 18px 0 0; }
+  .blatt-huelle { justify-content: flex-start; padding-left: calc(var(--links) + 8px); }
+  .meldungen { align-items: flex-end; padding-right: 80px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .etagenkarte { width: min(330px, 44vw); }
   .ek-text { display: none; }
-  .reiter { grid-template-columns: repeat(5, minmax(0, 76px)); justify-content: start; }
+  .ek-zahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 340px) {
   body { font-size: 16px; }

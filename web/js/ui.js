@@ -607,7 +607,7 @@ function menueOeffnen() {
       + '<p>Stand wird im Gerät gespeichert' + (window.MKS ? ' und mit dem Maiskolbisoft-Konto abgeglichen' : '') + '.</p>'
       + '<p style="font-size:12px;color:#8E887D">Version <span id="menue-version">–</span> · Impressum: Staat Maiskolbistan, vertreten durch Präsident Felix Kühn, Berlin · Kontakt: maiskolbistan@proton.me</p>',
     knoepfe: [
-      { text: 'Ton ' + (ein.ton ? 'ausschalten' : 'einschalten'), art: 'knopf-linie', fn: () => { ein.ton = !ein.ton; meldung('Ton ' + (ein.ton ? 'an' : 'aus'), ''); } },
+      { text: 'Ton ' + (ein.ton ? 'ausschalten' : 'einschalten'), art: 'knopf-linie', fn: () => { ein.ton = !ein.ton; S.melde('aenderung'); meldung('Ton ' + (ein.ton ? 'an' : 'aus'), ''); } },
       { text: 'Nach Updates suchen', art: 'knopf-linie', fn: () => { if (window.AKTUALISIERUNG) window.AKTUALISIERUNG.pruefen(true); else meldung('Updates gibt es nur in der App oder online.', ''); } },
       { text: 'Spielstand löschen', art: 'knopf-linie', fn: () => dialog({
         titel: 'Wirklich löschen?',

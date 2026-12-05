@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Idle Feuerwache</string>
+    <string name="update_titel">Neue Version verfügbar</string>
+    <string name="update_text">Version %1$s kann jetzt installiert werden.</string>
+    <string name="update_laden">Herunterladen</string>
+    <string name="spaeter">Später</string>
+    <string name="abbrechen">Abbrechen</string>
+    <string name="installieren">Installieren</string>
+    <string name="lade">Wird geladen …</string>
+    <string name="kein_netz">Keine Verbindung – es wird die gespeicherte Fassung gespielt.</string>
+    <string name="aktuell">Die App ist aktuell.</string>
+    <string name="inhalt_geladen">Neue Spieldaten geladen.</string>
+    <string name="fehler_update">Update fehlgeschlagen.</string>
+    <string name="unbekannte_quellen">Zum Installieren muss die Installation aus dieser App erlaubt werden.</string>
+    <string name="beenden_frage">Spiel beenden?</string>
+    <string name="beenden">Beenden</string>
+</resources>
