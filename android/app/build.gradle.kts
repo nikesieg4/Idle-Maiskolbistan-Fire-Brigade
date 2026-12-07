@@ -35,12 +35,14 @@ android {
             val datei = rootProject.file("schluessel.properties")
             val p = Properties()
             if (datei.exists()) datei.inputStream().use { p.load(it) }
-            val pfad = System.getenv("ANDROID_KEYSTORE_PFAD") ?: p.getProperty("pfad")
+            fun wert(umgebung: String, eigenschaft: String): String? =
+                (System.getenv(umgebung) ?: p.getProperty(eigenschaft))?.takeIf { it.isNotBlank() }
+            val pfad = wert("ANDROID_KEYSTORE_PFAD", "pfad")
             if (pfad != null && file(pfad).exists()) {
                 storeFile = file(pfad)
-                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORT") ?: p.getProperty("passwort")
-                keyAlias = System.getenv("ANDROID_SCHLUESSEL_NAME") ?: p.getProperty("name")
-                keyPassword = System.getenv("ANDROID_SCHLUESSEL_PASSWORT") ?: p.getProperty("schluesselPasswort")
+                storePassword = wert("ANDROID_KEYSTORE_PASSWORT", "passwort")
+                keyAlias = wert("ANDROID_SCHLUESSEL_NAME", "name")
+                keyPassword = wert("ANDROID_SCHLUESSEL_PASSWORT", "schluesselPasswort")
             }
         }
     }

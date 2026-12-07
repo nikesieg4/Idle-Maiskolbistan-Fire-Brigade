@@ -46,7 +46,7 @@ Blaulicht, Konturstreifen und Aufschrift.
 | `android/` | Android-Hülle (Kotlin, WebView) mit Autoupdate |
 | `.github/workflows/` | `veroeffentlichen.yml` (Pages + APK + Release), `pruefen.yml` (Prüfung bei Pull Requests) |
 | `werkzeuge/` | Hilfsskripte: lokal starten, Version hochzählen, Signaturschlüssel erzeugen |
-| `docs/` | Dokumentation, u. a. [Autoupdate](docs/autoupdate.md) |
+| `docs/` | Dokumentation, u. a. [Autoupdate](docs/autoupdate.md), [Einrichtung](docs/kali-einrichten.md) |
 
 ### Dateien im Spiel
 
@@ -71,6 +71,10 @@ Dann `http://127.0.0.1:8099` öffnen. Es wird nichts gebaut und nichts
 installiert – das Spiel ist reines JavaScript ohne Bau-Schritt.
 
 ## APK bauen
+
+Schritt für Schritt für einen frischen Linux-Rechner (Kali, Debian,
+Ubuntu): [docs/kali-einrichten.md](docs/kali-einrichten.md). Wer Java 17
+und das Android-SDK schon hat:
 
 ```bash
 cd android && ./gradlew assembleRelease
